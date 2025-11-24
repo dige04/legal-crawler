@@ -114,6 +114,47 @@ See [SCHEMA.md](SCHEMA.md) for detailed format specifications and [EXAMPLES.md](
 - **Resumable:** All steps save progress and can resume if interrupted
 - **Parallel Processing:** Step 3 uses multi-threading for faster processing
 
+## How to Find the Search AJAX Endpoint (For Customization)
+
+If you need to modify the URL crawler for a different website or verify the endpoint:
+
+1. **Open Browser DevTools:**
+   - Go to https://luatvietnam.vn
+   - Press `F12` or right-click → "Inspect"
+   - Go to the **Network** tab
+
+2. **Filter for AJAX Requests:**
+   - In the filter box, type: `searchajax`
+   - Or click "XHR" to show only AJAX requests
+
+3. **Trigger a Search:**
+   - Use the website's search/filter interface
+   - Select a document type (e.g., "Luật", "Nghị định")
+   - Navigate through pages
+
+4. **Inspect the Request:**
+   - Click on the `searchajax` request in the Network tab
+   - Check the **Headers** tab for:
+     - Request URL format
+     - Query parameters (`DocTypeIds`, `PageIndex`, etc.)
+   - Check the **Response** tab to see the data structure
+
+5. **Update the Crawler:**
+   - Modify `crawlers/url_crawler.py` with the new endpoint URL
+   - Update the `doc_types` dictionary with correct IDs
+   - Adjust the HTML parsing logic if the response structure changed
+
+**Example from luatvietnam.vn:**
+```
+URL: https://luatvietnam.vn/van-ban/ajax/searchajax
+Parameters:
+  - Keywords: (empty for all)
+  - DocTypeIds: 10 (for "Luật")
+  - SearchOptions: 1
+  - RowAmount: 20
+  - PageIndex: 1
+```
+
 ## Independent Usage
 
 This directory is fully self-contained. Copy it to any location and run the pipeline with your own output directory structure.
