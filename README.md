@@ -127,6 +127,9 @@ If you need to modify the URL crawler for a different website or verify the endp
    - In the filter box, type: `searchajax`
    - Or click "XHR" to show only AJAX requests
 
+   ![DevTools Network Tab](images/devtools-network.png)
+   *Example: Filtering for searchajax requests in Chrome DevTools*
+
 3. **Trigger a Search:**
    - Use the website's search/filter interface
    - Select a document type (e.g., "Luật", "Nghị định")
